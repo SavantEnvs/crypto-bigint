@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: gcd_inv
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/gcd_inv/testsuite
+cmds:
+  - cmd: /mayhem/gcd_inv
+    libfuzzer: true
+    timeout: 30

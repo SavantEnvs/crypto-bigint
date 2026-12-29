@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: der_decode
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/der_decode/testsuite
+cmds:
+  - cmd: /mayhem/der_decode
+    libfuzzer: true
+    timeout: 30

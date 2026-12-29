@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: monty
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/monty/testsuite
+cmds:
+  - cmd: /mayhem/monty
+    libfuzzer: true
+    timeout: 30

@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: sqrt_pow
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/sqrt_pow/testsuite
+cmds:
+  - cmd: /mayhem/sqrt_pow
+    libfuzzer: true
+    timeout: 30

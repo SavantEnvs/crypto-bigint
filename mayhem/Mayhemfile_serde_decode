@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: serde_decode
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/serde_decode/testsuite
+cmds:
+  - cmd: /mayhem/serde_decode
+    libfuzzer: true
+    timeout: 30

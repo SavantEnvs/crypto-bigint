@@ -1,0 +1,106 @@
+[package]
+name = "crypto-bigint-fuzz"
+version = "0.1.0"
+publish = false
+edition = "2024"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = "0.4"
+crypto-bigint = { path = "../..", features = ["alloc", "der", "serde", "rlp"] }
+der = { version = "0.8", default-features = false, features = ["alloc"] }
+num-bigint = "0.5"
+rlp = { version = "0.6", default-features = false }
+serde_json = "1"
+num-integer = "0.1"
+num-traits = "0.2"
+
+# Prevent this from interfering with the upstream workspace
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "add"
+path = "fuzz_targets/add.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "add_256"
+path = "fuzz_targets/add_256.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "add_512"
+path = "fuzz_targets/add_512.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "radix_decode"
+path = "fuzz_targets/radix_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "bytes_decode"
+path = "fuzz_targets/bytes_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "div_rem"
+path = "fuzz_targets/div_rem.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "mul"
+path = "fuzz_targets/mul.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "monty"
+path = "fuzz_targets/monty.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "gcd_inv"
+path = "fuzz_targets/gcd_inv.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "der_decode"
+path = "fuzz_targets/der_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "shift_bits"
+path = "fuzz_targets/shift_bits.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "sqrt_pow"
+path = "fuzz_targets/sqrt_pow.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "rlp_decode"
+path = "fuzz_targets/rlp_decode.rs"
+test = false
+doc = false
+
+[[bin]]
+name = "serde_decode"
+path = "fuzz_targets/serde_decode.rs"
+test = false
+doc = false

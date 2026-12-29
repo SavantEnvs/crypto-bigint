@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: add
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/add/testsuite
+cmds:
+  - cmd: /mayhem/add
+    libfuzzer: true
+    timeout: 30

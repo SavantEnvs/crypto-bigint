@@ -1,0 +1,9 @@
+project: savantenvs/crypto-bigint
+target: shift_bits
+testsuite:
+  - https://$MAYHEM_DOMAIN/$MAYHEM_PROJECT/$MAYHEM_TARGET/testsuite.tar
+  - file://mayhem/shift_bits/testsuite
+cmds:
+  - cmd: /mayhem/shift_bits
+    libfuzzer: true
+    timeout: 30
